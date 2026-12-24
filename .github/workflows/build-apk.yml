@@ -38,6 +38,13 @@ jobs:
           fi
           chmod +x "$PROJECT_DIR/gradlew"
 
+      - name: Patch minSdk to 24
+        run: |
+          APP_GRADLE="$PROJECT_DIR/app/build.gradle"
+          test -f "$APP_GRADLE"
+          sed -i -E 's/(minSdk(Version)?[[:space:]]*=*[[:space:]]*)23/\124/g' "$APP_GRADLE"
+          grep -n "minSdk" "$APP_GRADLE" || true
+
       - name: Build Debug APK
         run: |
           cd "$PROJECT_DIR"
